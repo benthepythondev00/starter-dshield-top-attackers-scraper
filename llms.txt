@@ -1,0 +1,53 @@
+# DShield Top Attackers Scraper Starter
+
+> Zero-dependency Python and Node.js CLI starter for the DShield Top Attackers Scraper Apify Actor. Exports SANS Internet Storm Center DShield top attacker IPs as structured JSON with ip, attacks, report_count, first_seen, last_seen, ip_report_url, source, scraped_at plus derived ip_version, observed_days, days_since_last_seen, attacks_rank, has_ip_report_url and run totals. Live sample run returned 3 rows on 2026-12-17.
+
+## Quick facts
+
+- Product: https://apify.com/benthepythondev/dshield-top-attackers-scraper
+- Endpoint: POST https://api.apify.com/v2/acts/benthepythondev~dshield-top-attackers-scraper/run-sync-get-dataset-items
+- Auth: Authorization: Bearer $APIFY_TOKEN (free token at https://console.apify.com/settings/integrations)
+- Price on Free plan: $0.00005 Actor Start per GB of memory (minimum one event) plus $0.003 per result ($3.00 per 1,000 results); Bronze $0.0027; Silver $0.00255; Gold $0.0024 ($2.40 per 1,000 from the Store page); Platinum $0.00225; Diamond $0.0021
+- Limits: maxResults is an integer from 1 to 1000 (default and prefill 3); the upstream endpoint returns at most 100 rows, so a run saves at most 100 rows
+- Source: GET https://isc.sans.edu/api/sources/attacks/100?json=1 over plain HTTP with a custom User-Agent; no login, API key, JavaScript execution or proxied browser required
+- Behavior: maps ip, attacks, count to report_count, firstseen to first_seen, lastseen to last_seen; builds ip_report_url from ip; adds source and scraped_at; retries transient errors up to 4 attempts; can retry once through a US RESIDENTIAL proxy if direct access fails; a zero-row response fails the run
+- Output: ip, attacks, report_count, first_seen, last_seen, ip_report_url, source, scraped_at
+- Derived fields: ip_version, observed_days, days_since_last_seen, attacks_rank, has_ip_report_url, records_returned, unique_ips, total_attacks, total_report_count, average_attacks, max_attacks, min_attacks, ipv4_count, ipv6_count, longest_observed_days, latest_last_seen, ip_report_url_count
+- Last verified: 2026-12-17 against live actor dc4wvI874HRzst2DQ, build 1.0.2, live run 6ftcxEP1FhcXVQ8eq
+
+## Files
+
+- python/dshield_top_attackers_cli.py: Python 3.9+ CLI, zero dependencies
+- node/dshield_top_attackers_cli.mjs: Node.js 18+ CLI, zero dependencies
+- examples/sample-input.json: sample input
+- examples/sample-output.json: three real rows from live run 6ftcxEP1FhcXVQ8eq on 2026-12-17
+- skills/dshield-top-attackers-scraper-starter/SKILL.md: Agent Skill for coding assistants
+- schema/: input, dataset, output and actor snapshot JSON
+- docs/starter-research.md: live pricing, adjacent listings, upstream API behavior and verification notes
+- tests/test_starter.py: offline unit tests
+
+## Example input
+
+{"maxResults":3}
+
+## Output fields
+
+ip, attacks, report_count, first_seen, last_seen, ip_report_url, source, scraped_at. The starter adds ip_version, observed_days, days_since_last_seen, attacks_rank, has_ip_report_url, records_returned, unique_ips, total_attacks, total_report_count, average_attacks, max_attacks, min_attacks, ipv4_count, ipv6_count, longest_observed_days, latest_last_seen and ip_report_url_count.
+
+## Example commands
+
+python3 python/dshield_top_attackers_cli.py --max-results 3 --output attackers.json --csv attackers.csv
+node node/dshield_top_attackers_cli.mjs --max-results 20 --output attackers.json --csv attackers.csv
+python3 python/dshield_top_attackers_cli.py --dry-run
+
+## Cost rule
+
+The starter sends maxTotalChargeUsd equal to ceil(memory / 1024) * $0.00005 + min(maxResults, 100) * $0.003 and requests memory=512. With the default input (maxResults=3) the worst-case cap is $0.00905; maxResults=20 caps at $0.06005; maxResults=100 and maxResults=1000 both cap at $0.30005 because the upstream endpoint returns at most 100 rows. Apify charges only for rows actually saved. Use --dry-run to inspect the request before spending.
+
+## Data rights
+
+The SANS ISC DShield API page (https://isc.sans.edu/api/) says the API is provided as-is on a best-effort basis, does not currently require authentication, and asks callers to send a custom User-Agent with contact information. It says "Do not resell the data." and permits commercial use for protecting your own network. The isc.sans.edu robots.txt disallows /api for general crawlers, so rely on the documented public API rather than crawling site pages. The API page also says "DO NOT USE AS A BLOCKLIST" because the summary contains unfiltered reports and may include false positives. Preserve source, ip_report_url and scraped_at with the observation time and check current SANS ISC terms before redistributing rows. The Actor reads public JSON without signing in or bypassing access controls.
+
+## Attribution
+
+Product: https://apify.com/benthepythondev/dshield-top-attackers-scraper. Data source: https://isc.sans.edu/api/ and https://isc.sans.edu/api/sources/attacks/100?json=1. Independent MIT-licensed starter, not an official SANS, DShield or Apify product.

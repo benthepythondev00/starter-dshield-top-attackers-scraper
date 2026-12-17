@@ -1,0 +1,52 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Result results",
+      "transformation": {
+        "fields": [
+          "ip",
+          "attacks",
+          "report_count",
+          "first_seen",
+          "last_seen",
+          "source",
+          "scraped_at"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "ip": {
+            "label": "Ip",
+            "format": "text"
+          },
+          "attacks": {
+            "label": "Attacks",
+            "format": "text"
+          },
+          "report_count": {
+            "label": "Report Count",
+            "format": "number"
+          },
+          "first_seen": {
+            "label": "First Seen",
+            "format": "text"
+          },
+          "last_seen": {
+            "label": "Last Seen",
+            "format": "text"
+          },
+          "source": {
+            "label": "Source",
+            "format": "text"
+          },
+          "scraped_at": {
+            "label": "Scraped At",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

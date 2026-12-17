@@ -1,0 +1,52 @@
+{
+  "actor": {
+    "id": "dc4wvI874HRzst2DQ",
+    "fullName": "benthepythondev/dshield-top-attackers-scraper",
+    "title": "DShield Top Attackers Scraper - Threat Intelligence",
+    "url": "https://apify.com/benthepythondev/dshield-top-attackers-scraper"
+  },
+  "pricing": {
+    "apify-actor-start": {
+      "FREE": 5e-05,
+      "BRONZE": 4.5e-05,
+      "SILVER": 4.25e-05,
+      "GOLD": 4e-05,
+      "PLATINUM": 3.75e-05,
+      "DIAMOND": 3.5e-05
+    },
+    "apify-default-dataset-item": {
+      "FREE": 0.003,
+      "BRONZE": 0.0027,
+      "SILVER": 0.00255,
+      "GOLD": 0.0024,
+      "PLATINUM": 0.00225,
+      "DIAMOND": 0.0021
+    }
+  },
+  "storeOffer": "from $2.40 / 1,000 results",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 300,
+    "memoryMbytes": 512
+  },
+  "latestBuild": {
+    "buildId": "ai6UGL0WAIE52WBhA",
+    "buildNumber": "1.0.2",
+    "finishedAt": "2026-09-13T12:17:41.116Z",
+    "status": "SUCCEEDED"
+  },
+  "sampleRun": {
+    "runId": "6ftcxEP1FhcXVQ8eq",
+    "datasetId": "AXi9AfFEcfoz5o4fv",
+    "input": {
+      "maxResults": 3
+    },
+    "startedAt": "2026-12-17T04:26:18.763Z",
+    "finishedAt": "2026-12-17T04:26:22.069Z",
+    "status": "SUCCEEDED",
+    "buildId": "ai6UGL0WAIE52WBhA",
+    "buildNumber": "1.0.2",
+    "rows": 3
+  },
+  "verifiedAt": "2026-12-17"
+}
